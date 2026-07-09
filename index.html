@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datacom Kudos Portal</title>
+    <meta name="description" content="Internal employee portal for giving and viewing kudos.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>Datacom Kudos</h2>
+            </div>
+            
+            <div class="user-profile">
+                <div class="avatar" id="currentUserAvatar"></div>
+                <div class="user-info">
+                    <h3 id="currentUserName">Loading...</h3>
+                    <p id="currentUserRole">Loading...</p>
+                </div>
+            </div>
+            
+            <div class="role-switcher">
+                <label for="roleSelect">View As:</label>
+                <select id="roleSelect">
+                    <!-- Populated by JS -->
+                </select>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1>Give Kudos</h1>
+                <p>Recognize your colleagues' hard work and contributions!</p>
+            </header>
+
+            <section class="kudos-form-section">
+                <form id="kudosForm" class="glass-panel">
+                    <div class="form-group">
+                        <label for="receiverSelect">Who do you want to thank?</label>
+                        <select id="receiverSelect" required>
+                            <option value="" disabled selected>Select a colleague...</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="kudosMessage">Message of Appreciation</label>
+                        <textarea id="kudosMessage" rows="4" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Submit Kudos</button>
+                </form>
+            </section>
+
+            <section class="kudos-feed-section">
+                <h2>Recent Kudos</h2>
+                <div id="kudosFeed" class="feed-container">
+                    <!-- Kudos cards populated by JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
